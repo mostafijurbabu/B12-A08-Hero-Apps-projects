@@ -1,6 +1,7 @@
 import React from "react";
+import { NavLink } from "react-router-dom";
 import logo from "../assets/logo.png";
-import gitImg from "../assets/fi_2111432.png";
+import gitImg from "../assets/git.png";
 
 const Navbar = () => {
   return (
@@ -29,13 +30,13 @@ const Navbar = () => {
             className="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow"
           >
             <li>
-              <a>Home</a>
+              <NavLink to="/">Home</NavLink>
             </li>
             <li>
-              <a>Apps</a>
+              <NavLink to="/apps">Apps</NavLink>
             </li>
             <li>
-              <a>Installation</a>
+              <NavLink to="/installation">Installation</NavLink>
             </li>
           </ul>
         </div>
@@ -46,25 +47,39 @@ const Navbar = () => {
       <div className="navbar-center hidden lg:flex">
         <ul className="flex gap-3 px-1">
           <li>
-            <a className="font-semibold hover:border-b-1 hover:text-blue-600 cursor-pointer">
+            <NavLink
+              to="/"
+              className="font-semibold hover:border-b-1 hover:text-blue-600 cursor-pointer"
+            >
               Home
-            </a>
+            </NavLink>
           </li>
           <li>
-            <a className="font-semibold hover:border-b-1 hover:text-blue-600 cursor-pointer">
+            <NavLink
+              to="/apps"
+              className="font-semibold hover:border-b-1 hover:text-blue-600 cursor-pointer"
+            >
               Apps
-            </a>
+            </NavLink>
           </li>
           <li>
-            <a className="font-semibold hover:border-b-1 hover:text-blue-600 cursor-pointer">
+            <NavLink
+              to="/installation"
+              className="font-semibold hover:border-b-1 hover:text-blue-600 cursor-pointer"
+            >
               Installation
-            </a>
+            </NavLink>
           </li>
         </ul>
       </div>
       <div className="navbar-end">
-        <a className="btn btn-primary">
-          <img src={gitImg} alt="" /> Contribute
+        <a
+          href="https://github.com/mostafijurbabu/B12-A08-Hero-Apps-projects"
+          className="btn btn-primary"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <img src={gitImg} alt="GitHub" /> Contribute
         </a>
       </div>
     </div>
