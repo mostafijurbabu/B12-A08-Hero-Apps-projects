@@ -3,11 +3,15 @@ import logo from "../assets/logo.png";
 
 const Footer = () => {
   return (
-    <footer className="footer sm:footer-horizontal bg-neutral text-neutral-content p-10">
-      <div className="mx-auto flex justify-between items-center">
-        <aside>
+    <footer className="footer bg-neutral text-neutral-content p-10">
+      <div className="mx-auto flex flex-col md:flex-row justify-between items-center text-center md:text-left">
+        <aside className="mb-6 md:mb-0">
           <div>
-            <img className="w-[80px] h-[80px]" src={logo} alt="" />
+            <img
+              className="w-[80px] h-[80px] mx-auto md:mx-0"
+              src={logo}
+              alt=""
+            />
           </div>
           <p className="mt-5">
             HERO.IO
@@ -15,9 +19,9 @@ const Footer = () => {
             Providing reliable tech since 2010
           </p>
         </aside>
-        <nav className="ml-40">
-          <h6 className="footer-title">Social</h6>
-          <div className="grid grid-flow-col gap-4">
+        <nav className="mt-4 md:mt-0">
+          <h6 className="footer-title mb-2">Social</h6>
+          <div className="grid grid-flow-col gap-4 justify-center md:justify-end">
             <a>
               <svg
                 xmlns="http://www.w3.org/2000/svg"

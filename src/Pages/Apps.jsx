@@ -1,6 +1,7 @@
 import React, { useState, useMemo, useEffect } from "react";
 import { useLoaderData } from "react-router-dom";
 import AppsCard from "../Components/AppsCard";
+import errImage from "../assets/App-Error.png";
 
 const Apps = () => {
   const apps = useLoaderData();
@@ -33,7 +34,7 @@ const Apps = () => {
           {filteredApps.length} Apps Found
         </p>
 
-        <div className="flex gap-3 items-center w-full md:w-1/2">
+        <div className="flex gap-3 items-center w-full md:w-1/4">
           <input
             type="text"
             placeholder="Search apps..."
@@ -51,6 +52,7 @@ const Apps = () => {
             filteredApps.map((app) => <AppsCard key={app.id} app={app} />)
           ) : (
             <p className="text-center text-gray-500 col-span-full">
+              <img src={errImage} alt="" />
               No apps found.
             </p>
           )}
