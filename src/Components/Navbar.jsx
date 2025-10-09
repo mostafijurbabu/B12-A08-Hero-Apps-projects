@@ -1,5 +1,5 @@
 import React from "react";
-import { NavLink } from "react-router-dom";
+import { NavLink, Link } from "react-router-dom";
 import logo from "../assets/logo.png";
 import gitImg from "../assets/git.png";
 
@@ -40,16 +40,23 @@ const Navbar = () => {
             </li>
           </ul>
         </div>
-        <a className="text-blue-600 flex items-center gap-2 text-md font-bold">
+        <Link
+          to="/"
+          className="text-blue-600 flex items-center gap-2 text-md font-bold"
+        >
           <img className="h-[20px] w-[20px]" src={logo} alt="" /> HERO.IO
-        </a>
+        </Link>
       </div>
       <div className="navbar-center hidden lg:flex">
         <ul className="flex gap-3 px-1">
           <li>
             <NavLink
               to="/"
-              className="font-semibold hover:border-b-1 hover:text-blue-600 cursor-pointer"
+              className={({ isActive }) =>
+                isActive
+                  ? "font-semibold text-blue-600 border-b-2 pb-1"
+                  : "font-semibold hover:text-blue-600"
+              }
             >
               Home
             </NavLink>
@@ -57,7 +64,11 @@ const Navbar = () => {
           <li>
             <NavLink
               to="/apps"
-              className="font-semibold hover:border-b-1 hover:text-blue-600 cursor-pointer"
+              className={({ isActive }) =>
+                isActive
+                  ? "font-semibold text-blue-600 border-b-2 pb-1"
+                  : "font-semibold hover:text-blue-600"
+              }
             >
               Apps
             </NavLink>
@@ -65,7 +76,11 @@ const Navbar = () => {
           <li>
             <NavLink
               to="/installation"
-              className="font-semibold hover:border-b-1 hover:text-blue-600 cursor-pointer"
+              className={({ isActive }) =>
+                isActive
+                  ? "font-semibold text-blue-600 border-b-2 pb-1"
+                  : "font-semibold hover:text-blue-600"
+              }
             >
               Installation
             </NavLink>

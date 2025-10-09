@@ -2,6 +2,15 @@ import React, { useState, useEffect } from "react";
 import { useLoaderData } from "react-router-dom";
 import { toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+import {
+  ResponsiveContainer,
+  BarChart,
+  Bar,
+  XAxis,
+  YAxis,
+  Tooltip,
+  CartesianGrid,
+} from "recharts";
 
 const AppsDetails = () => {
   const app = useLoaderData();
@@ -54,6 +63,19 @@ const AppsDetails = () => {
       >
         {installed ? "Installed" : "Install"}
       </button>
+
+      <div className="mt-8 h-64">
+        <h3 className="text-xl font-semibold mb-2">Reviews Breakdown</h3>
+        <ResponsiveContainer width="100%" height="100%">
+          <BarChart data={app.ratings}>
+            <CartesianGrid strokeDasharray="3 3" />
+            <XAxis dataKey="name" />
+            <YAxis />
+            <Tooltip />
+            <Bar dataKey="count" />
+          </BarChart>
+        </ResponsiveContainer>
+      </div>
 
       <ToastContainer position="top-right" autoClose={2000} />
     </div>

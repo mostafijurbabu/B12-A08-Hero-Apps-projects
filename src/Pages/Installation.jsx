@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useMemo } from "react";
 import AppsCard from "../Components/AppsCard";
 import { toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
@@ -6,13 +6,15 @@ import "react-toastify/dist/ReactToastify.css";
 const Installation = () => {
   const [installedApps, setInstalledApps] = useState([]);
   const [allApps, setAllApps] = useState([]);
+  const [sort, setSort] = useState("");
 
   useEffect(() => {
     const fetchApps = async () => {
       try {
-        const res = await fetch(`${process.env.PUBLIC_URL}/AppsData.json`);
+        const res = await fetch("/AppsData.json");
         const data = await res.json();
         setAllApps(data);
+
         const installedIds = JSON.parse(
           localStorage.getItem("installedApps") || "[]"
         );
@@ -26,6 +28,16 @@ const Installation = () => {
 
     fetchApps();
   }, []);
+
+  const sortedApps = useMemo(() => {
+    let result = [...installedApps];
+    if (sort === "high-low") {
+      result.sort((a, b) => b.downloads - a.downloads);
+    } else if (sort === "low-high") {
+      result.sort((a, b) => a.downloads - b.downloads);
+    }
+    return result;
+  }, [installedApps, sort]);
 
   const handleUninstall = (id) => {
     const updatedInstalled = installedApps.filter((app) => app.id !== id);
@@ -42,13 +54,35 @@ const Installation = () => {
 
   return (
     <div className="max-w-screen-xl mx-auto mt-10 p-4">
-      <h1 className="text-3xl font-bold mb-6">My Installed Apps</h1>
-
-      {installedApps.length === 0 ? (
+      <div>
+        <h1 className="text-2xl font-bold mb-2 text-center">
+          Your Installed Apps
+        </h1>
+        <p className="text-center text-sm text-gray-500 pb-2">
+          Explore All Trending Apps on the Market developed by us
+        </p>
+      </div>
+      <div className="flex justify-end mb-4">
+        <select
+          value={sort}
+          onChange={(e) => setSort(e.target.value)}
+          className="border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+        >
+          <option value="">Sort by downloads</option>
+          <option value="high-low">High → Low</option>
+          <option value="low-high">Low → High</option>
+        </select>
+      </div>
+      <div className="mb-4">
+        <h2 className="text-lg font-semibold">
+          {sortedApps.length} Apps Found
+        </h2>
+      </div>
+      {sortedApps.length === 0 ? (
         <p className="text-gray-500">No apps installed yet.</p>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {installedApps.map((app) => (
+          {sortedApps.map((app) => (
             <div key={app.id} className="relative">
               <AppsCard app={app} />
               <button
